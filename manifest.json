@@ -1,0 +1,22 @@
+{
+  "name": "PDA Print Queue",
+  "short_name": "PDA Print",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080C14",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "https://em-content.zobj.net/source/apple/453/face-holding-back-tears_1f979.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://em-content.zobj.net/source/apple/453/face-holding-back-tears_1f979.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
