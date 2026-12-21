@@ -1,6 +1,6 @@
 {
-  "name": "PDA Print",
-  "short_name": "PDA Print",
+  "name": "WMS อะไรไม่รู้",
+  "short_name": "WMS อะไรไม่รู้",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
