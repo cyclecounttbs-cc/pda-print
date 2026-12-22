@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="WMS อะไรไม่รู้" />
   <link rel="apple-touch-icon" href="https://em-content.zobj.net/source/apple/453/face-holding-back-tears_1f979.png" />
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json?v=4" />
   <title>WMS อะไรไม่รู้</title>
   <style>
     html, body, iframe {
@@ -24,16 +24,42 @@
 </head>
 <body>
   <iframe
+    id="wms-frame"
     src="https://script.google.com/macros/s/AKfycbw3Fpc-NQOdvU-_lG85J_gRGW7ZNllByRUEM6soS_eg3Ne65LHawWb_Cc_GYYd7wNS8/exec"
     allow="clipboard-read; clipboard-write"
     referrerpolicy="no-referrer"
   ></iframe>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js?v=3')
-        .then(reg => reg.update())
-        .catch(() => {});
-    }
+    (function () {
+      const SW_VERSION = '4';
+      const RELOAD_GUARD_KEY = 'wms_sw_reloaded_v' + SW_VERSION;
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (sessionStorage.getItem(RELOAD_GUARD_KEY)) return;
+          sessionStorage.setItem(RELOAD_GUARD_KEY, '1');
+          window.location.reload();
+        });
+
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register(`./sw.js?v=${SW_VERSION}`, { updateViaCache: 'none' })
+            .then((reg) => {
+              reg.update();
+              reg.addEventListener('updatefound', () => {
+                const installing = reg.installing;
+                if (!installing) return;
+                installing.addEventListener('statechange', () => {
+                  if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                    installing.postMessage({ type: 'SKIP_WAITING' });
+                  }
+                });
+              });
+            })
+            .catch(() => {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>
