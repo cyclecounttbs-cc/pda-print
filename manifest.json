@@ -1,7 +1,7 @@
 {
   "name": "WMS อะไรไม่รู้",
   "short_name": "WMS อะไรไม่รู้",
-  "start_url": "./index.html",
+  "start_url": "./index.html?v=4",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
